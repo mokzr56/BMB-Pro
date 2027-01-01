@@ -8,7 +8,7 @@ jobs:
         working-directory: app
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o "$(ls *.zip | head -n 1)" -d app
+      - run: unzip -o "$(ls bmb_pro_v2*.zip | head -n 1)" -d app
         working-directory: .
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17'}
@@ -16,6 +16,9 @@ jobs:
         with: {channel: stable}
       - run: flutter create . --platforms=android --project-name bmb_pro
       - run: sed -i 's/android:label="bmb_pro"/android:label="BMB PRO"/' android/app/src/main/AndroidManifest.xml
+      - run: |
+          mkdir -p assets/fonts
+          for f in Regular Bold ExtraBold; do curl -fsSL -o assets/fonts/Tajawal-$f.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/tajawal/Tajawal-$f.ttf; done
       - run: flutter pub get
       - run: dart run flutter_launcher_icons
       - run: flutter test
